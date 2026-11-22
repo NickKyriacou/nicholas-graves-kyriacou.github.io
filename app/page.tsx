@@ -1,19 +1,61 @@
+import Image from "next/image";
+
 export default function Home() {
   return (
-    <main className="min-h-screen p-12">
+    <main className="flex min-h-[85vh] flex-col items-center justify-center px-6 text-center">
+
+      {/* Placeholder Profile Image */}
+      <Image
+        src="/profile-placeholder.jpg"
+        alt="Profile Placeholder"
+        width={200}
+        height={200}
+        className="mb-8 rounded-full"
+      />
+
+      {/* Name */}
       <h1 className="text-5xl font-bold">
         Nicholas Kyriacou
       </h1>
 
-      <p className="mt-6 text-xl">
+      {/* Title */}
+      <p className="mt-4 text-xl text-gray-600">
         Data Scientist | ML Engineer | Physicist
       </p>
 
-      <p className="mt-4 max-w-3xl">
-        Physicist with 6+ years developing machine learning,
-        statistical inference, and production software systems
-        for the ATLAS Experiment at CERN.
-      </p>
+      {/* Blank Placeholder Area */}
+      <div className="mt-10 h-24" />
+
+      {/* Links */}
+      <div className="flex flex-wrap justify-center gap-4">
+        <a
+          href="#"
+          className="rounded-lg border px-5 py-2 hover:bg-gray-100"
+        >
+          Resume
+        </a>
+
+        <a
+          href="#"
+          className="rounded-lg border px-5 py-2 hover:bg-gray-100"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="#"
+          className="rounded-lg border px-5 py-2 hover:bg-gray-100"
+        >
+          LinkedIn
+        </a>
+
+        <a
+          href="#"
+          className="rounded-lg border px-5 py-2 hover:bg-gray-100"
+        >
+          ORCID
+        </a>
+      </div>
     </main>
   );
 }
