@@ -77,8 +77,7 @@ export default function Publications() {
         </h1>
 
         <p className="mt-4 text-gray-500 dark:text-gray-400">
-          Selected scientific publications and research contributions
-          within the ATLAS Collaboration.
+          Selected academic contributions and scientific publications.
         </p>
       </div>
 
