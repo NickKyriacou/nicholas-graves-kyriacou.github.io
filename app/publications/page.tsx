@@ -66,6 +66,29 @@ const publications: Publication[] = [
   },
 ];
 
+type ScienceCommunication = {
+  title: string;
+  publisher: string;
+  year: number;
+  date: string;
+  type: string;
+  url: string;
+  description: string;
+};
+
+const scienceCommunication: ScienceCommunication[] = [
+  {
+    title:
+      "Why stop at two? ATLAS hunts for the production of three Higgs bosons",
+    publisher: "ATLAS Experiment, CERN",
+    year: 2024,
+    date: "8 November 2024",
+    type: "Physics Briefing",
+    url: "https://atlas.cern/Updates/Briefing/First-Tri-Higgs-Search",
+    description: "An accessible overview of the first LHC search for triple-Higgs boson production, highlighting the role of ML for signal extraction and data-driven background modelling, and the first constraints on the quartic Higgs self-coupling.",
+  },
+];
+
 export default function Publications() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-16">
@@ -150,29 +173,62 @@ export default function Publications() {
         ))}
       </div>
 
+      {/* Science Communication */}
+      <h2 className="mt-16 mb-6 text-2xl font-bold tracking-tight">
+        Science Communication
+      </h2>
+
+      <div className="space-y-6">
+        {scienceCommunication.map((item, index) => (
+          <article
+            key={index}
+            className="rounded-xl border border-gray-200 p-6
+                       transition-colors hover:border-gray-400
+                       dark:border-gray-800 dark:hover:border-gray-600"
+          >
+            {/* Date */}
+            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              {item.date}
+            </span>
+
+            {/* Title */}
+            <h3 className="mt-2 text-xl font-semibold leading-relaxed">
+              {item.title}
+            </h3>
+
+            {/* Publisher & Type */}
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+              {item.publisher}
+            </p>
+            <p className="mt-1 text-sm italic text-gray-500 dark:text-gray-400">
+              {item.type}
+            </p>
+
+            {/* Description */}
+            <p className="mt-3 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+              {item.description}
+            </p>
+
+            {/* Link */}
+            <div className="mt-4">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex rounded-md border
+                           border-gray-300 px-3 py-1.5
+                           text-sm font-medium
+                           transition-colors hover:bg-gray-100
+                           dark:border-gray-700
+                           dark:hover:bg-gray-800"
+              >
+                Read briefing ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
     </main>
   );
 }
-
-type ScienceCommunication = {
-  title: string;
-  publisher: string;
-  year: number;
-  date: string;
-  type: string;
-  url: string;
-  description: string;
-};
-
-const scienceCommunication: ScienceCommunication[] = [
-  {
-    title:
-      "Why stop at two? ATLAS hunts for the production of three Higgs bosons",
-    publisher: "ATLAS Experiment, CERN",
-    year: 2024,
-    date: "8 November 2024",
-    type: "Physics Briefing",
-    url: "https://atlas.cern/Updates/Briefing/First-Tri-Higgs-Search",
-    description: "An accessible overview of the first LHC search for triple-Higgs boson production, highlighting the role of ML for signal extraction and data-driven background modelling, and the first constraints on the quartic Higgs self-coupling.",
-  },
-];
