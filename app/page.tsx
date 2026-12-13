@@ -29,7 +29,7 @@ export default function Home() {
       {/* Links */}
       <div className="flex flex-wrap justify-center gap-4">
         <a
-          href="#"
+          href="/resume"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
           Resume
@@ -45,7 +45,7 @@ export default function Home() {
         </a>
 
         <a
-          href="www.linkedin.com/in/nicholas-kyriacou-47926b244"
+          href="https://www.linkedin.com/in/nicholas-kyriacou-47926b244"
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
