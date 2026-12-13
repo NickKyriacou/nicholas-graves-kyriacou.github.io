@@ -118,8 +118,8 @@ export default function Publications() {
               </p>
             )}
 
-            {/* arXiv Link */}
-            {publication.arxiv && (
+            {/* Link */}
+            {(publication.Url || publication.arxiv) && (
               <div className="mt-4">
                 {publication.Url ? (
                   <a
@@ -133,7 +133,7 @@ export default function Publications() {
                                dark:border-gray-700
                                dark:hover:bg-gray-800"
                   >
-                    arXiv:{publication.Url} ↗
+                    {publication.arxiv ? `arXiv:${publication.arxiv}` : "View note"} ↗
                   </a>
                 ) : (
                   <span
@@ -142,7 +142,7 @@ export default function Publications() {
                                text-sm text-gray-500
                                dark:border-gray-800"
                   >
-                    arXiv:{publication.Url}
+                    arXiv:{publication.arxiv}
                   </span>
                 )}
               </div>
