@@ -29,7 +29,8 @@ export default function Home() {
       {/* Links */}
       <div className="flex flex-wrap justify-center gap-4">
         <a
-          href="/resume"
+          href="/Nicholas-Graves-Kyriacou-CV.pdf"
+          download
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
           Resume
