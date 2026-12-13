@@ -39,18 +39,18 @@ export default function Home() {
           href="#"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
-          GitHub
+          GitLab
         </a>
 
         <a
-          href="#"
+          href="https://gitlab.cern.ch/nkyriaco"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
           LinkedIn
         </a>
 
         <a
-          href="#"
+          href="www.linkedin.com/in/nicholas-kyriacou-47926b244"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
           ORCID

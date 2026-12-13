@@ -173,7 +173,6 @@ const scienceCommunication: ScienceCommunication[] = [
     date: "8 November 2024",
     type: "Physics Briefing",
     url: "https://atlas.cern/Updates/Briefing/First-Tri-Higgs-Search",
-    description:
-      "An accessible overview of the first LHC search for triple-Higgs boson production, highlighting the role of machine learning and the first constraints on the quartic Higgs self-coupling.",
+    description: "An accessible overview of the first LHC search for triple-Higgs boson production, highlighting the role of ML for signal extraction and data-driven background modelling, and the first constraints on the quartic Higgs self-coupling.",
   },
 ];
