@@ -133,7 +133,7 @@ export default function Publications() {
                                dark:border-gray-700
                                dark:hover:bg-gray-800"
                   >
-                    arXiv:{publication.arxiv} ↗
+                    arXiv:{publication.Url} ↗
                   </a>
                 ) : (
                   <span
@@ -142,7 +142,7 @@ export default function Publications() {
                                text-sm text-gray-500
                                dark:border-gray-800"
                   >
-                    arXiv:{publication.arxiv}
+                    arXiv:{publication.Url}
                   </span>
                 )}
               </div>
