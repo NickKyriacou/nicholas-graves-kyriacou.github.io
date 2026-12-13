@@ -4,13 +4,13 @@ export default function Home() {
   return (
     <main className="flex min-h-[85vh] flex-col items-center justify-center px-6 text-center">
 
-      {/* Placeholder Profile Image */}
+      {/* Profile Image */}
       <Image
-        src="/profile-placeholder.jpg"
-        alt="Profile Placeholder"
+        src="/NicholasKyriacou-Headshot.jpg"
+        alt="Nicholas Kyriacou"
         width={200}
         height={200}
-        className="mb-8 rounded-full"
+        className="mb-8 h-[200px] w-[200px] rounded-full object-cover object-top"
       />
 
       {/* Name */}
