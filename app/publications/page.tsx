@@ -153,3 +153,27 @@ export default function Publications() {
     </main>
   );
 }
+
+type ScienceCommunication = {
+  title: string;
+  publisher: string;
+  year: number;
+  date: string;
+  type: string;
+  url: string;
+  description: string;
+};
+
+const scienceCommunication: ScienceCommunication[] = [
+  {
+    title:
+      "Why stop at two? ATLAS hunts for the production of three Higgs bosons",
+    publisher: "ATLAS Experiment, CERN",
+    year: 2024,
+    date: "8 November 2024",
+    type: "Physics Briefing",
+    url: "https://atlas.cern/Updates/Briefing/First-Tri-Higgs-Search",
+    description:
+      "An accessible overview of the first LHC search for triple-Higgs boson production, highlighting the role of machine learning and the first constraints on the quartic Higgs self-coupling.",
+  },
+];
