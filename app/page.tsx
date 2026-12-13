@@ -36,21 +36,27 @@ export default function Home() {
         </a>
 
         <a
-          href="#"
+          href="https://gitlab.cern.ch/nkyriaco"
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
           GitLab
         </a>
 
         <a
-          href="https://gitlab.cern.ch/nkyriaco"
+          href="www.linkedin.com/in/nicholas-kyriacou-47926b244"
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
           LinkedIn
         </a>
 
         <a
-          href="www.linkedin.com/in/nicholas-kyriacou-47926b244"
+          href="https://orcid.org/0000-0002-8523-5954"
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-lg border px-5 py-2 hover:bg-gray-100"
         >
           ORCID
