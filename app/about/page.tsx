@@ -1,7 +1,18 @@
+import Image from "next/image";
+
 export default function About() {
   return (
-    <main className="mx-auto max-w-4xl p-12">
+    <main className="mx-auto flow-root max-w-4xl p-12">
       <h1 className="text-4xl font-bold mb-6">About</h1>
+
+      {/* Skiing photo: floats right on wider screens so the text wraps around it */}
+      <Image
+        src="/About-Skiing.jpg"
+        alt="Nicholas skiing in the Swiss Alps"
+        width={768}
+        height={1024}
+        className="mb-6 h-auto w-full rounded-xl sm:float-right sm:ml-8 sm:w-80"
+      />
 
       <p className="mb-4 leading-relaxed">
       Hi, I'm Nick! I'm a data scientist and physicist currently working as a postdoctoral researcher with the ATLAS experiment at the Large Hadron Collider (LHC) near Geneva, Switzerland.
