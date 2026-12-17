@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function EvetoProject() {
   return (
@@ -234,12 +235,23 @@ export default function EvetoProject() {
 
         <p className="leading-relaxed text-gray-700 dark:text-gray-300">
           The project delivered an optimized Transformer-based classifier
-          together with its calibrated output integrated into ATLAS software to faciliate inference at user-level.
+          together with its calibrated output integrated into ATLAS software to facilitate inference at user-level.
           With a 4x improvement in background rejection, this will continue to extend the sensitivity of precision physics measurements by the ATLAS experiment at the LHC.
         </p>
 
-        {/* ROC curve: hidden until the plot is ready. To show it, replace
-            this comment with an <Image> of the plot and a caption. */}
+        {/* ROC Curve */}
+        <figure className="mt-10">
+          <Image
+            src="/eVeto_ROC_WebsitePlots.png"
+            alt="ROC curve comparing the Transformer-based eVeto with a legacy RNN-based model"
+            width={1200}
+            height={900}
+            className="h-auto w-full rounded-lg border border-gray-200 dark:border-gray-800"
+          />
+          <figcaption className="mt-3 text-center text-sm text-gray-500 dark:text-gray-400">
+            Electron rejection (1/FPR) versus tau efficiency (TPR) for the new eVeto algorithm compared to the legacy RNN-based approach.
+          </figcaption>
+        </figure>
       </section>
 
     </main>

@@ -89,6 +89,20 @@ const scienceCommunication: ScienceCommunication[] = [
   },
 ];
 
+const thesis = {
+  title: "Studying Production of Multiple Higgs Bosons at the Large Hadron Collider",
+  degree: "Doctor of Philosophy in Physics",
+  institution: "University of Michigan",
+  year: 2025,
+  // Abstract, one string per paragraph
+  description: [
+    "First-ever search for triple Higgs boson production and simultaneous constraint of Higgs trilinear and quartic self-coupling modifiers in high-energy physics. This search was performed using 126 fb⁻¹ of data collected by the ATLAS detector in pp collisions at a center-of-mass energy of 13 TeV.",
+  ],
+  url: "/Nicholas-Graves-Kyriacou-PhD-Thesis.pdf",
+  doi: "10.7302/25604",
+  doiUrl: "https://dx.doi.org/10.7302/25604",
+};
+
 export default function Publications() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-16">
@@ -172,6 +186,72 @@ export default function Publications() {
           </article>
         ))}
       </div>
+
+      {/* PhD Thesis */}
+      <h2 className="mt-16 mb-6 text-2xl font-bold tracking-tight">
+        PhD Thesis
+      </h2>
+
+      <article
+        className="rounded-xl border border-gray-200 p-6
+                   transition-colors hover:border-gray-400
+                   dark:border-gray-800 dark:hover:border-gray-600"
+      >
+        {/* Year */}
+        <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+          {thesis.year}
+        </span>
+
+        {/* Title */}
+        <h3 className="mt-2 text-xl font-semibold leading-relaxed">
+          {thesis.title}
+        </h3>
+
+        {/* Degree & Institution */}
+        <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+          {thesis.degree}
+        </p>
+        <p className="mt-1 text-sm italic text-gray-500 dark:text-gray-400">
+          {thesis.institution}
+        </p>
+
+        {/* Abstract */}
+        <div className="mt-3 space-y-3 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+          {thesis.description.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+
+        {/* Link */}
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a
+            href={thesis.doiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-md border
+                       border-gray-300 px-3 py-1.5
+                       text-sm font-medium
+                       transition-colors hover:bg-gray-100
+                       dark:border-gray-700
+                       dark:hover:bg-gray-800"
+          >
+            DOI:{thesis.doi} ↗
+          </a>
+
+          <a
+            href={thesis.url}
+            download
+            className="inline-flex rounded-md border
+                       border-gray-300 px-3 py-1.5
+                       text-sm font-medium
+                       transition-colors hover:bg-gray-100
+                       dark:border-gray-700
+                       dark:hover:bg-gray-800"
+          >
+            Download thesis (PDF) ↓
+          </a>
+        </div>
+      </article>
 
       {/* Science Communication */}
       <h2 className="mt-16 mb-6 text-2xl font-bold tracking-tight">

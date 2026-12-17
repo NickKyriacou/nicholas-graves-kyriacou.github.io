@@ -37,6 +37,14 @@ export default function Home() {
         </a>
 
         <a
+          href="/Nicholas-Graves-Kyriacou-PhD-Thesis.pdf"
+          download
+          className="rounded-lg border px-5 py-2 hover:bg-gray-100"
+        >
+          PhD Thesis
+        </a>
+
+        <a
           href="https://gitlab.cern.ch/nkyriaco"
           target="_blank"
           rel="noopener noreferrer"
