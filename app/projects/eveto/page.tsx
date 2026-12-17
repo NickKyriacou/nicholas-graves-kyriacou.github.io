@@ -33,6 +33,7 @@ export default function EvetoProject() {
             "Python",
             "C++",
             "ONNX",
+            "ONNX Runtime",
             "Quantile Calibration",
             "Athena",
           ].map((technology) => (
@@ -59,13 +60,13 @@ export default function EvetoProject() {
           between particles that produce similar signatures within a detector.
           Electrons are a prime example: they can leave a narrow track and
           energy deposit that closely mimics a tau lepton decaying to a
-          single charged hadron, making them a major source of
+          single charged hadron, making them a significant source of
           misidentified tau candidates.
         </p>
 
         <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">
           As part of the ATLAS experiment at CERN, I developed, optimized,
-          and deployed eVeto, a Transformer-based deep learning classifier
+          and deployed an improved eVeto, a Transformer-based deep learning classifier
           designed to distinguish jets originating from electrons from
           those produced by hadronically decaying tau leptons.
         </p>
@@ -74,8 +75,8 @@ export default function EvetoProject() {
           As lead developer, I was responsible for every stage of the
           project across the full machine-learning lifecycle, from neural
           network architecture optimization and performance validation
-          to model export, C++ inference implementation, and integration
-          into{" "}
+          to model export, and associated implementation of inference
+          within{" "}
           <a
             href="https://atlas-software.docs.cern.ch/athena/"
             target="_blank"
@@ -101,8 +102,27 @@ export default function EvetoProject() {
           candidate: reconstructed charged-particle <strong>tracks</strong>,{" "}
           <strong>calorimeter clusters</strong> (energy deposits in the
           detector), and <strong>higher-level kinematic features</strong>{" "}
-          of the candidate as a whole. These are encoded by MLP-based input
-          embeddings and processed by Transformer stages.
+          of the candidate as a whole.
+        </p>
+
+        <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">
+          The architecture follows a design similar to{" "}
+          <a
+            href="https://arxiv.org/abs/2505.19689"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            GN2
+          </a>
+          , the Transformer-based flavor-tagging algorithm used across the ATLAS
+          collaboration. Each input type (tracks, clusters, and tau-level
+          features) is first mapped to a learned
+          embedding by a small MLP. A Transformer encoder then applies
+          self-attention across the full, variable-length set of inputs,
+          letting the model learn how the constituents relate to one
+          another, before pooling them into a single representation of the
+          tau candidate for classification.
         </p>
 
         <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">
@@ -126,19 +146,15 @@ export default function EvetoProject() {
 
           <li>
             <strong>Right-sizing the model:</strong> Reduced the MLP hidden
-            widths in the input-embedding and Transformer stages. The
-            smaller model trained more stably and generalized better.
-          </li>
-
-          <li>
-            <strong>Model validation:</strong> Evaluated each change
-            using ROC-based analysis and classification metrics.
+            widths in the input-embedding and Transformer stages. 
+            Given the relative complexity of the task, a
+            smaller model trained more stably with better generalization.
           </li>
         </ul>
 
         <p className="mt-5 leading-relaxed text-gray-700 dark:text-gray-300">
-          Together, these changes alone delivered a{" "}
-          <strong>2.5× reduction in false-positive rate</strong>{" "}
+          Together, these changes alone delivered an approximately{" "}
+          <strong>4× reduction in false-positive rate</strong>{" "}
           (electrons misclassified as taus) at a fixed true-positive rate:
           60% fewer false positives at the same recall.
         </p>
@@ -151,61 +167,27 @@ export default function EvetoProject() {
         </h2>
 
         <p className="leading-relaxed text-gray-700 dark:text-gray-300">
-          An important challenge in developing the eVeto classifier was
-          ensuring consistent identification performance across a broad
-          range of tau transverse momenta.
+          In practice, eVeto is used through a set of predefined working
+          points, each corresponding to a target tau efficiency
+          (true-positive rate). However, the raw score distribution shifts
+          with the tau&apos;s transverse momentum, so a single fixed
+          threshold would accept taus at very different rates in different
+          momentum ranges.
         </p>
 
         <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">
-          Because the classifier&apos;s output distribution varies with
-          particle momentum, a fixed classification threshold can introduce
-          momentum-dependent variations in signal efficiency, resulting
-          in inconsistent performance across different regions of the
-          physics phase space.
+          To correct this, I applied a{" "}
+          <strong>quantile-based flattening procedure</strong>: in bins of
+          transverse momentum, each raw score is mapped to its quantile
+          within the true-tau score distribution. After this
+          transformation, a given threshold yields the same true-positive
+          rate at every momentum, so each working point is defined by one
+          fixed cut and delivers a constant tau efficiency across the full
+          range. This is the same idea as per-segment score calibration in
+          applied data science, where a single threshold should mean the
+          same recall in every segment. I validated the calibrated working
+          points across momentum regions to confirm uniform performance.
         </p>
-
-        <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">
-          To address this, I developed a{" "}
-          <strong>quantile-based score calibration algorithm</strong>{" "}
-          that transforms the raw classifier output using
-          momentum-dependent quantile mapping. The transformation is
-          constructed around predefined working points corresponding
-          to target signal efficiencies (true-positive rates), ensuring
-          that these operating points remain constant across the tau
-          transverse-momentum range.
-        </p>
-
-        <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">
-          This approach enables the use of fixed decision thresholds
-          on the calibrated classifier output while maintaining uniform
-          signal efficiency across different momentum regions.
-        </p>
-
-        <ul className="mt-6 list-disc space-y-3 pl-6 text-gray-700 dark:text-gray-300">
-          <li>
-            <strong>Quantile-based calibration:</strong> Developed a
-            momentum-dependent quantile-mapping procedure to transform
-            raw classifier scores into a calibrated output.
-          </li>
-
-          <li>
-            <strong>Operating-point optimization:</strong> Defined
-            and calibrated classification working points corresponding
-            to predefined target signal efficiencies.
-          </li>
-
-          <li>
-            <strong>Performance uniformity:</strong> Achieved
-            momentum-independent signal efficiency at the calibrated
-            working points.
-          </li>
-
-          <li>
-            <strong>Model validation:</strong> Evaluated classifier
-            performance across different momentum regions to ensure
-            consistent particle identification.
-          </li>
-        </ul>
       </section>
 
       {/* Section 4: Production Deployment */}
@@ -215,35 +197,32 @@ export default function EvetoProject() {
         </h2>
 
         <p className="leading-relaxed text-gray-700 dark:text-gray-300">
-          Beyond model development, I implemented the inference
-          infrastructure required to integrate the classifier into
-          the ATLAS reconstruction software.
+          To take eVeto from a research model to a production tool, I built
+          the path from its PyTorch training environment into Athena, the
+          C++ framework that runs ATLAS event reconstruction.
         </p>
 
         <ul className="mt-6 list-disc space-y-3 pl-6 text-gray-700 dark:text-gray-300">
           <li>
-            <strong>ONNX model export:</strong> Converted the trained
-            PyTorch Transformer model into ONNX format for deployment outside
-            its original training environment.
+            <strong>ONNX export:</strong> Exported the trained PyTorch
+            model to ONNX, a framework-independent format, decoupling
+            model training from production inference.
           </li>
 
           <li>
-            <strong>C++ inference implementation:</strong> Developed
-            software components required to execute neural network
-            inference within Athena.
-          </li>
-
-          <li>
-            <strong>Integration validation:</strong> Validated the
-            model&apos;s behavior following integration into the
-            ATLAS reconstruction environment.
+            <strong>C++ inference wrapper:</strong> Wrote a C++ wrapper
+            that loads the ONNX model with ONNX Runtime inside Athena,
+            assembles each tau
+            candidate&apos;s tracks, clusters, and kinematic features into
+            model inputs, runs inference, and returns the calibrated eVeto
+            score.
           </li>
         </ul>
 
         <p className="mt-5 leading-relaxed text-gray-700 dark:text-gray-300">
-          This work bridged the gap between Python-based machine-learning
-          development and C++ production inference within a large-scale
-          scientific software framework.
+          The result is a train-in-Python, serve-in-C++ pipeline that brings
+          a modern deep-learning model into a large-scale production
+          software framework.
         </p>
       </section>
 
@@ -255,10 +234,8 @@ export default function EvetoProject() {
 
         <p className="leading-relaxed text-gray-700 dark:text-gray-300">
           The project delivered an optimized Transformer-based classifier
-          with a calibrated output and a C++ inference implementation
-          integrated into the ATLAS software, making it available to
-          analyses across the collaboration to improve sensitivity in
-          precision measurements.
+          together with its calibrated output integrated into ATLAS software to faciliate inference at user-level.
+          With a 4x improvement in background rejection, this will continue to extend the sensitivity of precision physics measurements by the ATLAS experiment at the LHC.
         </p>
 
         {/* ROC curve: hidden until the plot is ready. To show it, replace

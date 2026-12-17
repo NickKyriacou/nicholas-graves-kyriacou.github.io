@@ -24,7 +24,7 @@ export default function Projects() {
           </h2>
 
           <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
-            Transformers · PyTorch · Python · C++ · ONNX · Quantile Calibration · Athena
+            Transformers · PyTorch · Python · C++ · ONNX · ONNX Runtime · Quantile Calibration · Athena
           </p>
 
           <p className="mt-5 leading-relaxed text-gray-700 dark:text-gray-300">
