@@ -10,7 +10,7 @@ export default function Home() {
         alt="Nicholas Kyriacou"
         width={260}
         height={260}
-        className="mb-8 h-[260px] w-[260px] rounded-full object-cover object-[50%_65%]"
+        className="mb-8 h-[260px] w-[260px] rounded-full object-cover object-[50%_52%]"
       />
 
       {/* Name */}
