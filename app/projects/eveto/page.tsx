@@ -86,9 +86,7 @@ export default function EvetoProject() {
           >
             Athena
           </a>
-          , the ATLAS software framework responsible for managing
-          large-scale event simulation, reconstruction, and
-          data-processing workflows.
+          , the ATLAS software framework responsible for managing large-scale data-processing and reconstruction workflows.
         </p>
       </section>
 
@@ -117,7 +115,7 @@ export default function EvetoProject() {
             GN2
           </a>
           , the Transformer-based flavor-tagging algorithm used across the ATLAS
-          collaboration. Each input type (tracks, clusters, and tau-level
+          collaboration. Each input type (tracks, clusters, and tau
           features) is first mapped to a learned
           embedding by a small MLP. A Transformer encoder then applies
           self-attention across the full, variable-length set of inputs,
@@ -168,7 +166,7 @@ export default function EvetoProject() {
         </h2>
 
         <p className="leading-relaxed text-gray-700 dark:text-gray-300">
-          In practice, eVeto is used through a set of predefined working
+          In practice, the eVeto is used through a set of predefined working
           points, each corresponding to a target tau efficiency
           (true-positive rate). However, the raw score distribution shifts
           with the tau&apos;s transverse momentum, so a single fixed
@@ -182,10 +180,10 @@ export default function EvetoProject() {
           transverse momentum, each raw score is mapped to its quantile
           within the true-tau score distribution. After this
           transformation, a given threshold yields the same true-positive
-          rate at every momentum, so each working point is defined by one
+          rate at every momentum value, so each working point is defined by one
           fixed cut and delivers a constant tau efficiency across the full
-          range. This is the same idea as per-segment score calibration in
-          applied data science, where a single threshold should mean the
+          range. Typically in applied data science this concept is similar 
+          to a per-segment calibration, where a single threshold should mean the
           same recall in every segment. I validated the calibrated working
           points across momentum regions to confirm uniform performance.
         </p>
@@ -198,9 +196,9 @@ export default function EvetoProject() {
         </h2>
 
         <p className="leading-relaxed text-gray-700 dark:text-gray-300">
-          To take eVeto from a research model to a production tool, I built
-          the path from its PyTorch training environment into Athena, the
-          C++ framework that runs ATLAS event reconstruction.
+          To take the eVeto from a raw ML model to a production tool, I managed the extension from its
+          PyTorch training environment into Athena, the
+          C++ framework that runs ATLAS event reconstruction and data decoration.
         </p>
 
         <ul className="mt-6 list-disc space-y-3 pl-6 text-gray-700 dark:text-gray-300">
@@ -211,7 +209,7 @@ export default function EvetoProject() {
           </li>
 
           <li>
-            <strong>C++ inference wrapper:</strong> Wrote a C++ wrapper
+            <strong>C++ inference wrapper:</strong> Extended a C++ wrapper
             that loads the ONNX model with ONNX Runtime inside Athena,
             assembles each tau
             candidate&apos;s tracks, clusters, and kinematic features into
@@ -221,9 +219,8 @@ export default function EvetoProject() {
         </ul>
 
         <p className="mt-5 leading-relaxed text-gray-700 dark:text-gray-300">
-          The result is a train-in-Python, serve-in-C++ pipeline that brings
-          a modern deep-learning model into a large-scale production
-          software framework.
+          The result is a python-based training to C++-based delivery pipeline that brings
+          a  deep-learning model into a large-scale production software framework faciltating easy usage at user-level.
         </p>
       </section>
 

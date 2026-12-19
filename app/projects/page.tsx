@@ -8,8 +8,8 @@ export default function Projects() {
       </h1>
 
       <p className="mt-4 text-gray-600 dark:text-gray-400">
-        Selected projects highlighting my experience in machine learning,
-        statistical modeling, and production software development.
+        Selected projects highlighting my experience as a data scientist in ML development and implementation into production software,
+        statistical modeling, and data analysis.
       </p>
 
       <div className="mt-12">
@@ -28,13 +28,13 @@ export default function Projects() {
           </p>
 
           <p className="mt-5 leading-relaxed text-gray-700 dark:text-gray-300">
-            Developed and optimized eVeto, a Transformer-based neural network for
+            Developed and optimized the eVeto, a Transformer-based neural network for
             electron and hadronic tau discrimination within the ATLAS
-            experiment at CERN. Implemented momentum-dependent quantile
-            mapping to calibrate classifier scores and maintain uniform
+            experiment at CERN. Implemented a momentum-dependent quantile
+            mapping to calibrate the classifiers' scores and maintain uniform a
             recall across predefined operating points. Exported the trained
-            model to ONNX and developed C++ inference software for
-            integration into the ATLAS Athena framework.
+            model to ONNX and extended the C++ inference software for
+            integration into the ATLAS software framework.
           </p>
 
           <span className="mt-6 inline-block font-medium text-blue-600 dark:text-blue-400">
