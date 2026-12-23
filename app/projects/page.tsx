@@ -31,7 +31,7 @@ export default function Projects() {
             Developed and optimized the eVeto, a Transformer-based neural network for
             electron and hadronic tau discrimination within the ATLAS
             experiment at CERN. Implemented a momentum-dependent quantile
-            mapping to calibrate the classifiers' scores and maintain uniform a
+            mapping to calibrate the classifiers&apos; scores and maintain uniform a
             recall across predefined operating points. Exported the trained
             model to ONNX and extended the C++ inference software for
             integration into the ATLAS software framework.
