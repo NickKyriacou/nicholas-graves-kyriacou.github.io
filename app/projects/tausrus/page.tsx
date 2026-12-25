@@ -399,26 +399,76 @@ export default function TausrusProject() {
 
       {/* 4. Training at scale */}
       <Section title="Training at Scale">
-        <ul className={`list-disc space-y-3 pl-6 ${prose}`}>
-          <li>
-            <strong>Distributed data-parallel training</strong> with PyTorch
-            DDP on the Perlmutter supercomputer at NERSC: 60 nodes × 4 NVIDIA
-            A100 GPUs, a global batch of about 123,000 candidates, and roughly
-            20 minutes per pass over the full dataset.
-          </li>
-          <li>
-            <strong>Throughput and stability:</strong> bf16 mixed precision
-            and <code>torch.compile</code>, with the Lion optimiser, a cosine
-            learning-rate schedule with warmup, and gradient clipping.
-          </li>
-          <li>
-            <strong>Fault-tolerant job orchestration:</strong> a
-            self-resubmitting Slurm chain checkpoints every few hundred steps,
-            resumes at the exact batch, rescales the schedule if the node
-            count changes, and runs an automated divergence watchdog that
-            stops the chain if losses blow up.
-          </li>
-        </ul>
+        <p className={prose}>
+          Training runs on the Perlmutter supercomputer at{" "}
+          <a
+            href="https://www.nersc.gov/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkStyle}
+          >
+            NERSC
+          </a>
+          , distributed across many multi-GPU nodes with PyTorch Distributed
+          Data Parallel (DDP). The main decisions behind it:
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-gray-200 text-gray-500 dark:border-gray-800 dark:text-gray-400">
+              <tr>
+                <th className="py-2 pr-4 font-medium">Decision</th>
+                <th className="py-2 pr-4 font-medium">Choice</th>
+                <th className="py-2 font-medium">Why</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100 align-top text-gray-700 dark:divide-gray-800 dark:text-gray-300">
+              <tr>
+                <td className="py-2 pr-4 font-medium">Parallelism</td>
+                <td className="py-2 pr-4">PyTorch DDP across GPU nodes</td>
+                <td className="py-2">
+                  Each GPU processes a different slice of the data, so
+                  training time scales down as nodes are added.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium">Batch size and learning rate</td>
+                <td className="py-2 pr-4">
+                  Per-GPU batch set by memory; learning-rate schedule tuned to
+                  the resulting global batch
+                </td>
+                <td className="py-2">
+                  The global batch grows with the number of GPUs, and a larger
+                  batch needs a retuned learning rate to train stably.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium">Optimiser</td>
+                <td className="py-2 pr-4">Lion, cosine schedule with warmup</td>
+                <td className="py-2">
+                  Low memory overhead and well suited to large-batch
+                  training.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium">Speed</td>
+                <td className="py-2 pr-4">
+                  bf16 mixed precision and <code>torch.compile</code>
+                </td>
+                <td className="py-2">
+                  Faster steps and lower memory use without changing the
+                  model.
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium">Stability</td>
+                <td className="py-2 pr-4">Gradient clipping</td>
+                <td className="py-2">
+                  Limits the effect of rare outlier batches on the weights.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       {/* 5. Results: only after approval */}
