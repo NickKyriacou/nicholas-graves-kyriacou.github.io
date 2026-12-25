@@ -1,6 +1,8 @@
 // TausRUs project page.
-// Text in [brackets] is placeholder to fill in. Do not add performance
-// numbers or result plots until the TausRUs PUB note is publicly approved.
+// Text in [brackets] is placeholder to fill in.
+// WARNING: the Results section uses figures labelled "ATLAS Simulation
+// Internal" and numbers from the draft PUB note. Do not push or deploy until
+// they are replaced with the approved public versions.
 
 import Link from "next/link";
 import Image from "next/image";
@@ -60,6 +62,38 @@ function Step({
   );
 }
 
+function ResultFigure({
+  src,
+  width,
+  height,
+  alt,
+  caption,
+}: {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}) {
+  return (
+    <figure>
+      <a href={src} target="_blank" rel="noopener noreferrer">
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes="(min-width: 640px) 420px, 100vw"
+          className="h-auto w-full rounded-lg border border-gray-200 bg-white dark:border-gray-800"
+        />
+      </a>
+      <figcaption className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function TausrusProject() {
   return (
     <main className="mx-auto max-w-4xl px-6 py-16">
@@ -105,10 +139,10 @@ export default function TausrusProject() {
 
       {/* At a glance */}
       <div className="mb-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Stat value="200M+" label="simulated jets in training" />
-        <Stat value="3.5M" label="model parameters" />
+        <Stat value="3.8M" label="model parameters" />
         <Stat value="10" label="output heads, one model" />
-        <Stat value="240" label="GPUs per training run" />
+        <Stat value="25" label="training epochs" />
+        <Stat value="4× A40" label="GPUs, single-node DDP" />
       </div>
 
       {/* 1. Overview */}
@@ -200,16 +234,20 @@ export default function TausrusProject() {
           order in which objects are listed carries no meaning.
         </p>
 
-        <SubHeading>2. Local structure with a kNN graph</SubHeading>
+        <SubHeading>2. Local structure with kNN graphs</SubHeading>
         <p className={prose}>
-          The shape of a calorimeter shower is informative, so each cluster
-          also gets a <strong>local embedding</strong> from its 10 nearest
-          neighbours in angular space. For every cluster–neighbour pair, the
-          difference in their features is encoded by an edge MLP, refined by
-          two small attention blocks within the neighbourhood, and averaged.
-          This graph-neural-network step captures fine-grained local geometry
-          that global attention alone tends to miss, and it is added to the
-          cluster&apos;s own embedding.
+          How energy deposits and tracks sit relative to their neighbours is
+          informative, so clusters and tracks each also get a{" "}
+          <strong>local embedding</strong> from their 10 nearest neighbours in
+          angular space. There are two separate graphs, each with its own
+          weights: clusters connect only to other clusters, capturing the
+          shape of the calorimeter shower, and tracks connect only to other
+          tracks. For every object–neighbour pair, the difference in their
+          features is encoded by an edge MLP, refined by two small attention
+          blocks within the neighbourhood, and averaged. This
+          graph-neural-network step captures fine-grained local geometry that
+          global attention alone tends to miss, and it is added to each
+          object&apos;s own embedding.
         </p>
 
         <SubHeading>3. Global context with transformers</SubHeading>
@@ -317,11 +355,13 @@ export default function TausrusProject() {
       {/* 3. Data pipeline */}
       <Section title="Data Pipeline: From Raw Detector Data to Training-Ready Tensors">
         <p className={prose}>
-          A model is only as good as its data. The training set is built from
-          over 200 million simulated jets across about a dozen physics
-          processes, stored as several terabytes of ROOT files. Turning that
-          into something a GPU cluster can consume efficiently, without
-          leaking information or introducing bias, was a project of its own.
+          A model is only as good as its data. The full prepared dataset
+          contains over 200 million simulated jets across about a dozen
+          physics processes, stored as several terabytes of ROOT files;
+          individual trainings draw a class-balanced, resampled subset from
+          it (step 5). Turning that into something a GPU cluster can consume
+          efficiently, without leaking information or introducing bias, was a
+          project of its own.
         </p>
 
         <ol className="mt-8 space-y-6">
@@ -400,7 +440,10 @@ export default function TausrusProject() {
       {/* 4. Training at scale */}
       <Section title="Training at Scale">
         <p className={prose}>
-          Training runs on the Perlmutter supercomputer at{" "}
+          The model shown here was trained for 25 epochs on a single node
+          with four NVIDIA A40 GPUs, using PyTorch Distributed Data Parallel
+          (DDP). The same code scales to multi-node runs on the Perlmutter
+          supercomputer at{" "}
           <a
             href="https://www.nersc.gov/"
             target="_blank"
@@ -409,8 +452,7 @@ export default function TausrusProject() {
           >
             NERSC
           </a>
-          , distributed across many multi-GPU nodes with PyTorch Distributed
-          Data Parallel (DDP). The main decisions behind it:
+          . The main decisions behind it:
         </p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -424,10 +466,10 @@ export default function TausrusProject() {
             <tbody className="divide-y divide-gray-100 align-top text-gray-700 dark:divide-gray-800 dark:text-gray-300">
               <tr>
                 <td className="py-2 pr-4 font-medium">Parallelism</td>
-                <td className="py-2 pr-4">PyTorch DDP across GPU nodes</td>
+                <td className="py-2 pr-4">PyTorch DDP across GPUs</td>
                 <td className="py-2">
                   Each GPU processes a different slice of the data, so
-                  training time scales down as nodes are added.
+                  training time scales down as GPUs are added.
                 </td>
               </tr>
               <tr>
@@ -443,10 +485,13 @@ export default function TausrusProject() {
               </tr>
               <tr>
                 <td className="py-2 pr-4 font-medium">Optimiser</td>
-                <td className="py-2 pr-4">Lion, cosine schedule with warmup</td>
+                <td className="py-2 pr-4">
+                  AdamW with weight decay, cosine schedule with warmup
+                </td>
                 <td className="py-2">
-                  Low memory overhead and well suited to large-batch
-                  training.
+                  Robust, well-understood default; decoupled weight decay
+                  regularises the model, and warmup avoids unstable early
+                  updates.
                 </td>
               </tr>
               <tr>
@@ -474,9 +519,187 @@ export default function TausrusProject() {
       {/* 5. Results: only after approval */}
       <Section title="Results">
         <p className={prose}>
-          [Add after the PUB note is public: headline comparisons against the
-          production algorithms, e.g. background rejection at fixed
-          efficiency and stability against pileup, plus one figure.]
+          Every output of TausRUs is benchmarked against the dedicated
+          algorithm that ATLAS currently uses for that task, on held-out
+          simulated data. For classification, the key metric is{" "}
+          <strong>background rejection</strong> (1 / false-positive rate) at a
+          fixed <strong>signal efficiency</strong> (true-positive rate). For
+          regression, it is the <strong>resolution</strong>: the width of the
+          central 68% of the prediction-to-truth distribution.
+        </p>
+
+        {/* Identification */}
+        <SubHeading>Identification: tau vs. jet vs. electron</SubHeading>
+        <p className={prose}>
+          The primary task is telling genuine taus apart from the far more
+          common quark/gluon jets and from electrons. Across the full range of
+          working points, TausRUs rejects 20–30% more jets than the current
+          state-of-the-art transformer classifier (GNTau), a dedicated model
+          for this one task, and 4–10× more than the legacy RNN. The gain is
+          largest for electrons: TausRUs improves on the current dedicated
+          electron veto by 10–20×, for example a rejection of roughly 500
+          compared with 50 at 98% tau efficiency, from the same model rather
+          than a separate one.
+        </p>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          <ResultFigure
+            src="/TausRUs_TauID_ROC.png"
+            width={1826}
+            height={1710}
+            alt="QCD-jet rejection versus tau efficiency for TausRUs, GNTau and the RNN"
+            caption="Quark/gluon-jet rejection versus tau efficiency, compared with the current transformer (GNTau) and legacy RNN classifiers."
+          />
+          <ResultFigure
+            src="/TausRUs_EleRej_ROC.png"
+            width={1826}
+            height={1710}
+            alt="Electron rejection versus tau efficiency for TausRUs and the RNN"
+            caption="Electron rejection versus tau efficiency, compared with the current RNN-based electron veto."
+          />
+        </div>
+
+        {/* Decay structure */}
+        <SubHeading>Decay structure</SubHeading>
+        <p className={prose}>
+          Beyond <em>whether</em> a candidate is a tau, TausRUs predicts{" "}
+          <em>how</em> it decayed: the number of charged and neutral pions
+          (the decay mode). It reaches 79% overall accuracy across the five
+          classes, compared with 76% for a model trained only for this task
+          and 60% for the legacy particle-flow approach. Most remaining
+          confusion is between modes that differ by one neutral pion: 41% of
+          true 1pXn decays are labelled 1p1n, because the extra neutral pions
+          are hard to resolve in the calorimeter.
+        </p>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          <ResultFigure
+            src="/TausRUs_DecayMode_Confusion.png"
+            width={1956}
+            height={1726}
+            alt="Normalised decay-mode confusion matrix for TausRUs"
+            caption="Decay-mode confusion matrix, normalised per true decay mode (each column sums to one)."
+          />
+        </div>
+
+        <p className={`mt-8 ${prose}`}>
+          The per-track head labels every track around the candidate as
+          coming from the tau decay, from a photon conversion, from the
+          surrounding event (isolation), or as a fake or pileup track. Tracks
+          it assigns to the tau decay are 97% pure, fake tracks 99% and
+          isolation tracks 82%; conversion tracks, which are rare and look
+          much like fakes, remain the hardest class. Summing the charges of
+          the tracks assigned to the tau gives its electric charge, which
+          TausRUs reconstructs correctly for 82–87% of taus across most of
+          the momentum range. That matches the current dedicated track
+          classifier, with a small gain at the lowest momenta, even though
+          TausRUs learns it as one of many tasks rather than as its only
+          objective.
+        </p>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          <ResultFigure
+            src="/TausRUs_TrackClass_Confusion.png"
+            width={1886}
+            height={1656}
+            alt="Normalised per-track classification confusion matrix for TausRUs: tau, conversion, isolation and fake tracks"
+            caption="Per-track classification: tau-decay (TT), conversion (CT), isolation (IT) and fake (FT) tracks. Normalised per predicted class, so the diagonal is the purity of each prediction."
+          />
+          <ResultFigure
+            src="/TausRUs_Charge_Eff_vs_pT.png"
+            width={1792}
+            height={1746}
+            alt="Tau charge assignment efficiency versus true tau pT for TausRUs and the RNN track classifier"
+            caption="Charge reconstruction efficiency versus true tau momentum, compared with the current RNN-based track classifier."
+          />
+        </div>
+
+        {/* Vertexing */}
+        <SubHeading>Finding the tau&apos;s production vertex</SubHeading>
+        <p className={prose}>
+          Each collision event contains many interaction points (vertices),
+          and downstream reconstruction needs the one the tau came from.
+          Choosing it from the tracks that TausRUs classifies as tau-decay
+          tracks finds the correct vertex more often than the current
+          algorithm (TJVA) at every momentum. The gain is largest for
+          low-momentum taus, where most taus lie: in the lowest bin the
+          efficiency rises from about 88% to 91%. Both methods converge near
+          99% at the highest momenta. Here a better per-track classifier directly improves a
+          separate reconstruction step without any extra model.
+        </p>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          <ResultFigure
+            src="/TausRUs_Vertex_Eff_vs_pT.png"
+            width={1894}
+            height={2055}
+            alt="Tau production-vertex finding efficiency versus true tau pT for TausRUs and TJVA, with ratio panel"
+            caption="Efficiency of choosing the correct tau production vertex versus true tau momentum, compared with TJVA. The lower panel shows the ratio."
+          />
+        </div>
+
+        {/* Momentum regression */}
+        <SubHeading>Momentum regression: the tau and its decay products</SubHeading>
+        <p className={prose}>
+          The same model regresses the momentum of the visible tau and of its
+          charged- and neutral-pion systems, each compared with the method
+          ATLAS currently uses for that quantity.
+        </p>
+        <ul className={`mt-4 list-disc space-y-3 pl-6 ${prose}`}>
+          <li>
+            <strong>Tau:</strong> the best resolution of the three methods
+            across the full range, from about 9% at low momentum to 4% above
+            250 GeV. That is about 30% better than the current calibration at
+            low momentum, where most taus lie, and 15–20% better at high
+            momentum.
+          </li>
+          <li>
+            <strong>Charged pions:</strong> the track measurement is slightly
+            more precise at low momentum, but its resolution degrades quickly
+            as tracks straighten. Above about 90 GeV TausRUs is better, by
+            nearly a factor of two at the highest momenta (8% vs. 15%).
+          </li>
+          <li>
+            <strong>Neutral pions:</strong> the hardest quantity to measure.
+            TausRUs improves on the current reconstruction everywhere, by
+            about 5 percentage points at low momentum and more than 8 at high
+            momentum.
+          </li>
+        </ul>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ResultFigure
+            src="/TausRUs_TauPt_Resolution.png"
+            width={1776}
+            height={1711}
+            alt="Tau transverse-momentum resolution versus seed-jet pT for TausRUs, PanTau and the Combined reconstruction"
+            caption="Tau momentum resolution, compared with the two current calibrations."
+          />
+          <ResultFigure
+            src="/TausRUs_ChargedPionPt_Resolution.png"
+            width={1776}
+            height={1711}
+            alt="Charged-pion transverse-momentum resolution versus seed-jet pT for TausRUs and the matched track"
+            caption="Charged-pion momentum resolution, compared with the matched reconstructed track."
+          />
+          <ResultFigure
+            src="/TausRUs_NeutralPionPt_Resolution.png"
+            width={1842}
+            height={1711}
+            alt="Neutral-pion transverse-momentum resolution versus seed-jet pT for TausRUs and PanTau"
+            caption="Neutral-pion momentum resolution, compared with the current particle-flow reconstruction."
+          />
+        </div>
+        <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+          All three: resolution (68% interval, lower is better) versus
+          seed-jet momentum.
+        </p>
+
+        <SubHeading>Where it still falls short</SubHeading>
+        <p className={prose}>
+          Not every output beats the specialist algorithms yet. The predicted
+          tau direction is unbiased and more precise than the current
+          reconstruction for low-momentum taus, but above about 100 GeV the
+          η resolution levels off at roughly twice that of the current method,
+          which keeps improving as the tracks get stiffer. Low-momentum
+          charged pions are still measured slightly better by their tracks,
+          and conversion tracks remain the weakest class of the track
+          classifier. These are the main targets for the next iteration.
         </p>
       </Section>
 
